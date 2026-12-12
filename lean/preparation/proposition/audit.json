@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recurrence includes the term of index two, while the rank set excludes the zero index.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The term Nat.fib d in the rank set evaluates the same Fibonacci sequence used in the article.",
+      "definitions": "Mathlib Nat.fib uses initial values zero and one and the same two-term Fibonacci recurrence.",
+      "dependencies": "Mathlib supplies Nat.fib. The frozen target does not require any TrureTuring imports.",
+      "hypotheses": "Sequence indices are natural numbers and the divisibility test selects only positive indices.",
+      "nonvacuity": "The two initial values and recurrence determine a unique sequence on the natural numbers.",
+      "quantifiers": "The recurrence holds at every nonnegative sequence index, including the index zero.",
+      "scope_and_credit": "The initial values and recurrence are stated at the opening of the article introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For modulus one the least positive index is one. Modulus zero is outside the source domain.",
+      "clause": "least-positive-divisibility-index",
+      "conclusion": "The function z assigns each positive modulus exactly the least positive index specified by the source.",
+      "definitions": "The infimum of the natural-number set of positive indices at which the modulus divides the Fibonacci term is its least element when the set is nonempty.",
+      "dependencies": "The target uses natural-number infimum and divisibility. The article explains the positive zero index using the Pisano period.",
+      "hypotheses": "The divisibility relation has the modulus on the left and the Fibonacci term on the right.",
+      "nonvacuity": "Periodicity modulo a positive modulus gives a return to zero at a positive index, so the defining set is nonempty.",
+      "quantifiers": "For each positive modulus, the rank minimizes over all positive Fibonacci indices divisible in the stated sense.",
+      "scope_and_credit": "The rank definition is Definition One dot One of the original article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-fold iterate is the identity. If the starting value is fixed, step zero already belongs to the admissible set.",
+      "clause": "iterates-and-fixed-point",
+      "conclusion": "Membership in the set of admissible steps means the iterate is fixed by the Fibonacci rank map.",
+      "definitions": "Lean function iteration gives repeated composition, and the equality compares one more application with the current iterate.",
+      "dependencies": "The target uses Mathlib function iteration. The article provides the background theorem on attainment.",
+      "hypotheses": "The witness starts at a positive integer. The least positive rank ensures that subsequent iterates stay positive.",
+      "nonvacuity": "Theorem Four dot Three gives finite attainment for every positive start. For a target witness, IsLeast also requires an attained step.",
+      "quantifiers": "The step variable ranges over all natural numbers. The fixed-point test is evaluated along each starting value’s own orbit.",
+      "scope_and_credit": "Definition One dot Two gives the iterate and fixed-point conventions. The article separately proves eventual attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A starting fixed point has order zero. If the designated order is one, the starting value cannot already be fixed.",
+      "clause": "first-attainment-and-level",
+      "conclusion": "The conjunction states membership in the positive order level defined in the manuscript, including first attainment.",
+      "definitions": "IsLeast requires the order to be an admissible step and to be at most every other admissible step.",
+      "dependencies": "The formulation uses Mathlib IsLeast and function iteration. It does not assume an independent formula for the order map.",
+      "hypotheses": "The order index ranges over naturals, while positivity of the starting value is required explicitly for each witness.",
+      "nonvacuity": "IsLeast gives actual membership in the admissible-step set and prevents an empty step set from satisfying the condition.",
+      "quantifiers": "Every member of the witness set has positive value and first reaches a fixed point at the specified order.",
+      "scope_and_credit": "Definition One dot Four and the following order-level definition give exactly the condition formalized here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is included, order zero is excluded, and there is no upper bound on the quantified orders.",
+      "clause": "positive-order-and-infinite-witness",
+      "conclusion": "The existential assertion has positive direction and requires an infinite set for each permitted order.",
+      "definitions": "Mathlib set infinitude states that the witness set contains infinitely many distinct natural numbers.",
+      "dependencies": "The target uses natural-number order and set infinitude. The article’s Theorem Two dot Four supplies only level infinitude.",
+      "hypotheses": "The source’s integer orders at least one are precisely the natural orders allowed by the Lean antecedent.",
+      "nonvacuity": "A finite witness, including the empty set or a singleton, cannot satisfy the infinitude condition.",
+      "quantifiers": "For every positive order, an infinite witness set is chosen inside that quantifier and can depend on the order.",
+      "scope_and_credit": "The final question of the identified introductory paragraph is the source of this quantifier and witness obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal pairs are outside the test. The formulation allows composite values whenever they satisfy coprimality.",
+      "clause": "pairwise-coprimality",
+      "conclusion": "Every distinct pair of witness values has greatest common divisor one, as requested.",
+      "definitions": "Nat.Coprime means that the greatest common divisor is one, and Set.Pairwise restricts the relation to distinct members.",
+      "dependencies": "Mathlib supplies Set.Pairwise and Nat.Coprime. The existing proof can use primes as witnesses for this same condition.",
+      "hypotheses": "Both numbers belong to the infinite witness set, and the pairwise test supplies their distinctness.",
+      "nonvacuity": "Set infinitude ensures that the distinct-pair condition has actual pairs on which to impose coprimality.",
+      "quantifiers": "The condition applies to every pair of distinct elements of the same witness set.",
+      "scope_and_credit": "The original authors ask for relatively prime integers. The Trureturing declaration proves this stronger condition than level infinitude.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same endpoint for several witnesses is permitted. Starting fixed points remain excluded at positive order.",
+      "clause": "terminal-fixed-point-scope",
+      "conclusion": "All witnesses first reach a fixed point at the same step, and their terminal fixed points may vary.",
+      "definitions": "The equality uses the individual iterate as the fixed point and leaves its value implicit.",
+      "dependencies": "The order-level clause uses only the rank map and its iterates. No basin or prescribed terminal value is a parameter.",
+      "hypotheses": "The question fixes the first attainment step and places no condition on the terminal value.",
+      "nonvacuity": "Each member has an attained fixed point because the chosen order belongs to the admissible-step set.",
+      "quantifiers": "The fixed-point test is made separately for each witness, with the same order index for all witnesses in the set.",
+      "scope_and_credit": "This is the introductory order-level question. The separate conjecture in Section Three prescribes a terminal point.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8ba394c4f96ba27d02d7dc32de139a7a8d0bff420530d05158edf3cf7009ffb",
+  "repository": "lean4human/L4H-20261212-182312-2E2C-FitzgibbonsJavaheriMillerVergaFibonacciOrderLevels",
+  "reviewer_operation": "site-review-w-qQKZ0IWu7H_SwPjgCrM4GFjR2uC5SOrMMdwf7Z26I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The identified sentence in the journal introduction asks for infinitely many relatively prime starting integers at every positive fixed-point order. The bilingual statement spells this out as an infinite set with greatest common divisor one for every distinct pair. The introductory definitions give the positive Fibonacci divisibility index, the identity iterate, and earliest fixed-point attainment. The Lean target combines all of these obligations, including the positive domain and the inclusion of order one. No common terminal fixed point is imposed by the source. The separate conjecture about a prescribed fixed point has its own wording and scope in Section Three. Theorem Two dot Four of the article proves the infinitude of order levels, and the pinned Trureturing theorem proves the full affirmative assertion.",
+  "source_digest": "4dafd281b60eec9f55c7926953778ce660f2971fa3e3b70ba0e426bc7848ca8f",
+  "target_id": "proposition"
+}
