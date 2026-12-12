@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "  let z : ℕ → ℕ := fun n => sInf {d : ℕ | 0 < d ∧ n ∣ Nat.fib d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, its Fibonacci order of appearance is the least positive index at which $n$ divides a Fibonacci number.\n\n$$\nz(n)=\\min\\{j\\in\\mathbb Z_{>0}: n\\mid F_j\\}.\n$$",
+      "id": "least-positive-divisibility-index",
+      "lean_fragment": "  let z : ℕ → ℕ := fun n => sInf {d : ℕ | 0 < d ∧ n ∣ Nat.fib d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $z^j$ for $j$-fold composition, with $z^0(n)=n$. A fixed point is an $x$ with $z(x)=x$. Every positive integer reaches a fixed point under iteration.",
+      "id": "iterates-and-fixed-point",
+      "lean_fragment": "      (∀ n ∈ S, 0 < n ∧ IsLeast {j : ℕ | z (z^[j] n) = z^[j] n} k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\alpha(n)=\\min\\{j\\in\\mathbb Z_{\\ge 0}: z(z^j(n))=z^j(n)\\},\n\\qquad\n\\Lambda_k=\\{n\\in\\mathbb Z_{>0}:\\alpha(n)=k\\}.\n$$",
+      "id": "first-attainment-and-level",
+      "lean_fragment": "      (∀ n ∈ S, 0 < n ∧ IsLeast {j : ℕ | z (z^[j] n) = z^[j] n} k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 1$, does there exist an infinite set $S\\subseteq\\Lambda_k$ such that $\\gcd(m,n)=1$ for every two distinct $m,n\\in S$?",
+      "id": "positive-order-and-infinite-witness",
+      "lean_fragment": "  ∀ k : ℕ, 1 ≤ k →\n    ∃ S : Set ℕ, S.Infinite ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\gcd(m,n)=1$ for every two distinct $m,n\\in S$?",
+      "id": "pairwise-coprimality",
+      "lean_fragment": "      (∀ n ∈ S, 0 < n ∧ IsLeast {j : ℕ | z (z^[j] n) = z^[j] n} k) ∧\n      S.Pairwise Nat.Coprime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each member first reaches a fixed point after exactly $k$ iterations of $z$. The fixed point reached may depend on the member.",
+      "id": "terminal-fixed-point-scope",
+      "lean_fragment": "      (∀ n ∈ S, 0 < n ∧ IsLeast {j : ℕ | z (z^[j] n) = z^[j] n} k) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9359cd5ba0e6f53451f43025aaa226fb5c0684d0",
+  "reading": {
+    "en": {
+      "contribution": "The formalization expresses the first step at which each witness reaches a fixed point and the coprimality of every distinct pair of witnesses. It gives one infinite witness set for each positive order and allows the terminal fixed point to vary by witness.",
+      "credit": "Molly Fitzgibbons, Mohammad Javaheri, Steven J. Miller, and Amanda Verga posed the question in the introduction and proved infinitude of the order levels. The cited Trureturing declaration proves the pairwise coprimality assertion.",
+      "motivation": "Every positive starting value eventually reaches a fixed point under repeated application of its Fibonacci order of appearance. The paper shows that each order level is infinite and asks whether each positive level also has an infinite subset with pairwise coprime elements.",
+      "statement": "For every integer $k\\ge 1$, does there exist an infinite set $S\\subseteq\\Lambda_k$ such that $\\gcd(m,n)=1$ for every two distinct $m,n\\in S$? Each member first reaches a fixed point after exactly $k$ iterations of $z$. The fixed point reached may depend on the member.",
+      "title": "Infinitely many pairwise coprime integers at each positive Fibonacci fixed-point order"
+    },
+    "zh": {
+      "contribution": "形式化逐个刻画见证元素首次到达不动点的迭代次数，并要求任意两个不同的见证元素互素。每个正阶各有一个无限见证集合，不动点可以随见证元素而异。",
+      "credit": "Molly Fitzgibbons、Mohammad Javaheri、Steven J. Miller 和 Amanda Verga 在导言提出此问，并证明了各阶层的无限性。引文所列的 Trureturing 声明证明了两两互素的完整断言。",
+      "motivation": "反复应用斐波那契出现秩映射时，每个正整数最终都会到达不动点。论文证明各阶层都是无限的，并询问每个正阶层是否还能选出一个两两互素的无限子集。",
+      "statement": "对每个整数 $k\\ge 1$，是否都存在无限集合 $S\\subseteq\\Lambda_k$，使得任意两个不同的 $m,n\\in S$ 都满足 $\\gcd(m,n)=1$？集合中每个元素都在应用 $z$ 恰好 $k$ 次后首次到达一个不动点。到达哪个不动点可以随起始元素而异。",
+      "title": "斐波那契出现秩映射的每个正阶是否都有无穷多个两两互素的整数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-182312-2E2C-FitzgibbonsJavaheriMillerVergaFibonacciOrderLevels",
+  "review_scope": {
+    "boundary_cases": "The positive index convention excludes the zero Fibonacci term from the rank minimum. The zero iterate handles an already fixed start, and the question begins at order one.",
+    "correspondence": {
+      "conclusion": "Each allowed order has an infinite set of positive witnesses at that exact order whose distinct members are pairwise coprime.",
+      "correspondence": "The natural-number infimum, iterated rank, least admissible step, set infinitude, and pairwise coprimality in the target preserve the source definitions and quantifier order.",
+      "definitions": "The rank is the least positive Fibonacci divisibility index. A fixed point is unchanged by one rank application, and an order level consists of positive starts whose first fixed-point step equals the level index.",
+      "hypotheses": "The order is at least one and each witness is positive. The iteration starts at the original value, with no restriction on the chosen terminal fixed point.",
+      "reviewer": "site-review-w-qQKZ0IWu7H_SwPjgCrM4GFjR2uC5SOrMMdwf7Z26I",
+      "scope": "The target represents the positive assertion posed in the introduction. The separate conjecture about coprimality in each basin of a prescribed fixed point belongs to Section Three.",
+      "source_statement": "The last sentence of the identified paragraph in the introduction asks whether every positive fixed-point order contains infinitely many relatively prime starting integers."
+    },
+    "dependencies": "The target uses Mathlib for Fibonacci numbers, natural-number infimum, function iteration, leastness, and pairwise coprimality. The pinned Trureturing theorem supplies a proof with matching definitions.",
+    "domains": "Orders and iteration indices are natural numbers. The outer bound makes orders positive, and the witness condition restricts starting values to the positive integers of the source.",
+    "nonvacuity": "There are allowed orders, beginning with one. Infinitude excludes empty and finite witness sets. Leastness forces actual fixed-point attainment and excludes earlier fixed-point steps.",
+    "preparer": "site-publication-9359cd5ba0e6f53451f43025aaa226fb5c0684d0",
+    "reviewer": "site-review-w-qQKZ0IWu7H_SwPjgCrM4GFjR2uC5SOrMMdwf7Z26I",
+    "source_sha256": "4dafd281b60eec9f55c7926953778ce660f2971fa3e3b70ba0e426bc7848ca8f",
+    "target_digest": "09d3fcc56e4c72b9cd6e0faf4b05f54db81b16960beceb7c0d84f6dd158e4f51"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Molly Fitzgibbons",
+      "Mohammad Javaheri",
+      "Steven J. Miller",
+      "Amanda Verga"
+    ],
+    "locator": "§1, Introduction, last sentence of the paragraph beginning “Several questions regarding”. It follows the two bullets summarizing Theorems 2.4 and 3.3.",
+    "path": "README.md",
+    "prior_credit": "Fitzgibbons, Javaheri, Miller, and Verga pose the pairwise-coprimality question in §1. Their Theorem 2.4 proves that each order level is infinite. The prior-solution reference identifies the TrureTuring declaration that proves the full assertion.",
+    "revision": "9359cd5ba0e6f53451f43025aaa226fb5c0684d0",
+    "sha256": "4dafd281b60eec9f55c7926953778ce660f2971fa3e3b70ba0e426bc7848ca8f"
+  },
+  "source_digest": "4dafd281b60eec9f55c7926953778ce660f2971fa3e3b70ba0e426bc7848ca8f",
+  "sources": {
+    "README.md": {
+      "sha256": "4dafd281b60eec9f55c7926953778ce660f2971fa3e3b70ba0e426bc7848ca8f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let z : ℕ → ℕ := fun n => sInf {d : ℕ | 0 < d ∧ n ∣ Nat.fib d}\n  ∀ k : ℕ, 1 ≤ k →\n    ∃ S : Set ℕ, S.Infinite ∧\n      (∀ n ∈ S, 0 < n ∧ IsLeast {j : ℕ | z (z^[j] n) = z^[j] n} k) ∧\n      S.Pairwise Nat.Coprime\n",
+    "state": "preparing",
+    "target_digest": "09d3fcc56e4c72b9cd6e0faf4b05f54db81b16960beceb7c0d84f6dd158e4f51"
+  },
+  "target_id": "proposition"
+}
