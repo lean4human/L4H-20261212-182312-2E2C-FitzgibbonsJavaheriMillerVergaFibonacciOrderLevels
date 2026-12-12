@@ -9,5 +9,36 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-182312-2E2C-FitzgibbonsJavaheriMillerVergaFibonacciOrderLevels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$, does there exist an infinite set $S\\subseteq\\Lambda_k$ such that $\\gcd(m,n)=1$ for every two distinct $m,n\\in S$? Each member first reaches a fixed point after exactly $k$ iterations of $z$. The fixed point reached may depend on the member.",
+          "title": "Infinitely many pairwise coprime integers at each positive Fibonacci fixed-point order",
+          "value": "The question asks whether every positive order level contains infinitely many starting values with no shared prime factor between any two distinct values."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$，是否都存在无限集合 $S\\subseteq\\Lambda_k$，使得任意两个不同的 $m,n\\in S$ 都满足 $\\gcd(m,n)=1$？集合中每个元素都在应用 $z$ 恰好 $k$ 次后首次到达一个不动点。到达哪个不动点可以随起始元素而异。",
+          "title": "斐波那契出现秩映射的每个正阶是否都有无穷多个两两互素的整数？",
+          "value": "本题询问在每个正阶层中，能否选出无穷多个起始值，使任意两个不同的起始值都没有共同的素因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Molly Fitzgibbons",
+          "Mohammad Javaheri",
+          "Steven J. Miller",
+          "Amanda Verga"
+        ],
+        "locator": "§1, Introduction, last sentence of the paragraph beginning “Several questions regarding”. It follows the two bullets summarizing Theorems 2.4 and 3.3.",
+        "path": "README.md",
+        "prior_credit": "Fitzgibbons, Javaheri, Miller, and Verga pose the pairwise-coprimality question in §1. Their Theorem 2.4 proves that each order level is infinite. The prior-solution reference identifies the TrureTuring declaration that proves the full assertion.",
+        "revision": "9359cd5ba0e6f53451f43025aaa226fb5c0684d0",
+        "sha256": "4dafd281b60eec9f55c7926953778ce660f2971fa3e3b70ba0e426bc7848ca8f"
+      },
+      "state": "preparing",
+      "target_digest": "09d3fcc56e4c72b9cd6e0faf4b05f54db81b16960beceb7c0d84f6dd158e4f51"
+    }
+  }
 }
